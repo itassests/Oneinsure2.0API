@@ -1,0 +1,24 @@
+var config = require('../../config/database');
+const sql = require('mssql');
+const puppeteer = require('puppeteer');
+
+const poolmotor = new sql.ConnectionPool(config.config_Oneinsure);
+const poolmotorConnect = poolmotor.connect();
+
+async function GetLocations(Type) {
+    try {
+        let result = await poolmotor.request()
+            .input('Type', sql.Int, Type)
+            .execute('App_GetLocationsv1');
+        return result.recordsets;
+
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
+
+module.exports = {
+    GetLocations
+};

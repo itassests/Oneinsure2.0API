@@ -1,0 +1,24 @@
+{
+  "name": "oneinsureapi",
+  "version": "1.0.0",
+  "description": "OneInsure API",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "oneinsure",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mssql": "^9.3.2",
+    "puppeteer": "^18.2.1",
+    "socket.io": "^4.8.3"
+  }
+}
