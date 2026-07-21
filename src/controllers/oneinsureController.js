@@ -1,0 +1,16 @@
+const server = require('../services/oneinsureService.js');
+const socket = require('../../index.js');
+const fs = require('fs');
+const sql = require('mssql');
+const puppeteer = require('puppeteer');
+const GetLocations = async (req, res) => {
+    try {
+        const { Type } = req.body;
+        const data = await server.GetLocations(Type);
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
+module.exports={GetLocations}
