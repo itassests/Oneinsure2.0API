@@ -30,8 +30,24 @@ async function WaitListEmail(mail) {
     }
 }
 
+async function CustomerDetails(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('Id', sql.Int, calldto.Id)
+            .input('PageName', sql.VarChar, calldto.PageName)
+            .input('PageUrl', sql.VarChar, calldto.PageUrl)
+            .input('PageData', sql.VarChar, calldto.PageData)
+            .execute('App_SaveAndUpdateCustomerDetails');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
 
 module.exports = {
     GetLocations,
-    WaitListEmail
+    WaitListEmail,
+    CustomerDetails
 };
