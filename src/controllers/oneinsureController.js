@@ -12,5 +12,15 @@ const GetLocations = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 };
+const WaitListEmail = async (req,res)=>{
+    try{
+        const {mail} = req.body;
+        const data = await server.WaitListEmail(mail);
+        res.json(data);
+    }
+    catch(err){
+        res.status(500).json({error:err.message});
+    }
+}
 
-module.exports={GetLocations}
+module.exports={GetLocations, WaitListEmail}
