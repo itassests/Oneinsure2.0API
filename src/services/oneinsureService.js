@@ -18,7 +18,20 @@ async function GetLocations(Type) {
     }
 }
 
+async function WaitListEmail(mail) {
+    try {
+        let result = await poolmotor.request()
+            .input('mail', sql.VarChar, mail)
+            .execute('SP_InsertWaitListSahay');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
 
 module.exports = {
-    GetLocations
+    GetLocations,
+    WaitListEmail
 };
