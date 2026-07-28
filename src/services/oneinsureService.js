@@ -45,9 +45,61 @@ async function CustomerDetails(calldto) {
     }
 }
 
+async function SaveJobAppicationDetails(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('Id', sql.Int, calldto.Id)
+            .input('Name', sql.VarChar, calldto.Name)
+            .input('MobileNo', sql.VarChar, calldto.MobileNo)
+            .input('EmailId', sql.VarChar, calldto.EmailId)
+            .input('Qualification', sql.VarChar, calldto.Qualification)
+            .input('TotalExperience', sql.VarChar, calldto.TotalExperience)
+            .input('NoticePeriod', sql.VarChar, calldto.NoticePeriod)
+            .input('CurrentCTC', sql.VarChar, calldto.CurrentCTC)
+            .input('ExpectedCTC', sql.VarChar, calldto.ExpectedCTC)
+            .input('CurrentDesignation', sql.VarChar, calldto.CurrentDesignation)
+            .input('CurrentEmployer', sql.VarChar, calldto.CurrentEmployer)
+            .input('DocumentUrl', sql.VarChar, calldto.DocumentUrl)
+            .input('Document', sql.Image, null)
+            .input('CreatedDate', sql.DateTime, calldto.CreatedDate)
+            .input('ModifiedDate', sql.DateTime, calldto.ModifiedDate)
+            .input('CreatedBy', sql.VarChar, calldto.CreatedBy)
+            .input('ModifiedBy', sql.VarChar, calldto.ModifiedBy)
+            .execute('App_SaveAndUpdateJobApplication');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+async function CompanyDetails(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .execute('sp_CompanyOverview');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+
+}
+async function LeaderShipDetails(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .execute('sp_Leadership');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
 
 module.exports = {
     GetLocations,
     WaitListEmail,
-    CustomerDetails
+    CustomerDetails,
+    SaveJobAppicationDetails,
+    CompanyDetails,
+    LeaderShipDetails
 };

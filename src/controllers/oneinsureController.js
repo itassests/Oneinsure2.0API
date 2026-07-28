@@ -32,4 +32,32 @@ const CustomerDetails = async (req, res) => {
     }
 };
 
-module.exports = { GetLocations, WaitListEmail, CustomerDetails }   
+const SaveJobAppicationDetails = async (req, res) => {
+    try {
+        const calldto = req.body;     
+        const data = await server.SaveJobAppicationDetails(calldto);
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }   
+};
+
+const CompanyDetails = async (req, res) => {
+    try {
+        const calldto = req.body;   
+        const data = await server.CompanyDetails(calldto);
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+const LeaderShipDetails = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.LeaderShipDetails(calldto);
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails ,LeaderShipDetails};
