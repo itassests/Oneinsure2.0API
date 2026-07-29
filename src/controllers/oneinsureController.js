@@ -60,4 +60,12 @@ const LeaderShipDetails = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 }
-module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails ,LeaderShipDetails};
+const insurerImgs = async (req, res) => {
+    try {
+        const data = await server.insurerImgs();
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails ,LeaderShipDetails, insurerImgs};

@@ -72,7 +72,7 @@ async function SaveJobAppicationDetails(calldto) {
         throw err;
     }
 }
-async function CompanyDetails(calldto) {
+async function CompanyDetails() {
     try {
         let result = await poolmotor.request()
             .execute('sp_CompanyOverview');
@@ -83,10 +83,20 @@ async function CompanyDetails(calldto) {
     }
 
 }
-async function LeaderShipDetails(calldto) {
+async function LeaderShipDetails() {
     try {
         let result = await poolmotor.request()
             .execute('sp_Leadership');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+async function insurerImgs(){
+    try{
+        let result = await poolmotor.request()
+        .execute('sp_InsurerImgs');
         return result.recordsets;
     } catch (err) {
         console.error("SQL Error:", err);
@@ -101,5 +111,6 @@ module.exports = {
     CustomerDetails,
     SaveJobAppicationDetails,
     CompanyDetails,
-    LeaderShipDetails
+    LeaderShipDetails,
+    insurerImgs
 };
