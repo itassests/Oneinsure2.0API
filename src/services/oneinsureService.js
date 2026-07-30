@@ -104,19 +104,19 @@ async function insurerImgs() {
     }
 }
 
-async function claimFile() {
+async function claimFile(calldto) {
     try {
         let result = await poolmotor.request()
             .input('IssueId', sql.BigInt, calldto.IssueId)
-            .input('FullName', sql.varchar, calldto.FullName)
-            .input('PolicyNumber', sql.varchar, calldto.PolicyNumber)
-            .input('MobileNumber', sql.varchar, calldto.MobileNumber)
-            .input('EmailId', sql.varchar, calldto.EmailId)
-            .input('PolicyBuy', sql.varchar, calldto.PolicyBuy)
-            .input('insuranceType', sql.varchar, calldto.insuranceType)
-            .input('Insurer', sql.varchar, calldto.Insurer)
-            .input('ClaimType', sql.varchar, calldto.ClaimType)
-            .input('Description', sql.varchar, calldto.Description)
+            .input('FullName', sql.VarChar, calldto.FullName)
+            .input('PolicyNumber', sql.VarChar, calldto.PolicyNumber)
+            .input('MobileNumber', sql.VarChar, calldto.MobileNumber)
+            .input('EmailId', sql.VarChar, calldto.EmailId)
+            .input('PolicyBuy', sql.VarChar, calldto.PolicyBuy)
+            .input('insuranceType', sql.VarChar, calldto.insuranceType)
+            .input('Insurer', sql.VarChar, calldto.Insurer)
+            .input('ClaimType', sql.VarChar, calldto.ClaimType)
+            .input('Description', sql.VarChar, calldto.Description)
             .execute('sp_ClaimFile');
         return result.recordsets;
     } catch (err) {
@@ -125,7 +125,7 @@ async function claimFile() {
     }
 }
 
-async function becomePartner() {
+async function becomePartner(calldto) {
     try {
         let result = await poolmotor.request()
             .input('FullName', sql.VarChar, calldto.FullName)
@@ -133,11 +133,11 @@ async function becomePartner() {
             .input('Email', sql.VarChar, calldto.Email)
             .input('CompanyName', sql.VarChar, calldto.CompanyName)
             .input('City', sql.VarChar, calldto.City)
-            .input('InsuranceExperince', sql.VarChar, calldto.InsuranceExperince)
-            .input('PosCode', sql.VarChar, calldto.PosCode)
-            .input('InsuranceType', sql.VarChar, calldto.InsuranceType)
-            .input('PortfolioInr', sql.VarChar, calldto.PortfolioInr)
-            .execute('sp_BecomePartner');
+            .input('ExperinceInInsurance', sql.VarChar, calldto.ExperinceInInsurance)
+            .input('IsExistPosCode', sql.VarChar, calldto.IsExistPosCode)
+            .input('SellInsuranceType', sql.VarChar, calldto.SellInsuranceType)
+            .input('Portfolio', sql.Decimal, calldto.Portfolio)
+            .execute('sp_InsertBecomePartner');
         return result.recordsets;
 
     } catch (err) {
