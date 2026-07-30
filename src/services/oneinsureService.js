@@ -60,7 +60,7 @@ async function SaveJobAppicationDetails(calldto) {
             .input('CurrentDesignation', sql.VarChar, calldto.CurrentDesignation)
             .input('CurrentEmployer', sql.VarChar, calldto.CurrentEmployer)
             .input('DocumentUrl', sql.VarChar, calldto.DocumentUrl)
-            .input('Document', sql.Image, null)
+            .input('Document', sql.Image, calldto.Document)
             .input('CreatedDate', sql.DateTime, calldto.CreatedDate)
             .input('ModifiedDate', sql.DateTime, calldto.ModifiedDate)
             .input('CreatedBy', sql.VarChar, calldto.CreatedBy)
@@ -93,11 +93,53 @@ async function LeaderShipDetails() {
         throw err;
     }
 }
-async function insurerImgs(){
-    try{
+async function insurerImgs() {
+    try {
         let result = await poolmotor.request()
-        .execute('sp_InsurerImgs');
+            .execute('sp_InsurerImgs');
         return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
+async function claimFile() {
+    try {
+        let result = await poolmotor.request()
+            .input('IssueId', sql.BigInt, calldto.IssueId)
+            .input('FullName', sql.varchar, calldto.FullName)
+            .input('PolicyNumber', sql.varchar, calldto.PolicyNumber)
+            .input('MobileNumber', sql.varchar, calldto.MobileNumber)
+            .input('EmailId', sql.varchar, calldto.EmailId)
+            .input('PolicyBuy', sql.varchar, calldto.PolicyBuy)
+            .input('insuranceType', sql.varchar, calldto.insuranceType)
+            .input('Insurer', sql.varchar, calldto.Insurer)
+            .input('ClaimType', sql.varchar, calldto.ClaimType)
+            .input('Description', sql.varchar, calldto.Description)
+            .execute('sp_ClaimFile');
+        return result.recordsets;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
+
+async function becomePartner() {
+    try {
+        let result = await poolmotor.request()
+            .input('FullName', sql.VarChar, calldto.FullName)
+            .input('MobileNumber', sql.VarChar, calldto.MobileNumber)
+            .input('Email', sql.VarChar, calldto.Email)
+            .input('CompanyName', sql.VarChar, calldto.CompanyName)
+            .input('City', sql.VarChar, calldto.City)
+            .input('InsuranceExperince', sql.VarChar, calldto.InsuranceExperince)
+            .input('PosCode', sql.VarChar, calldto.PosCode)
+            .input('InsuranceType', sql.VarChar, calldto.InsuranceType)
+            .input('PortfolioInr', sql.VarChar, calldto.PortfolioInr)
+            .execute('sp_BecomePartner');
+        return result.recordsets;
+
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -112,5 +154,7 @@ module.exports = {
     SaveJobAppicationDetails,
     CompanyDetails,
     LeaderShipDetails,
-    insurerImgs
+    insurerImgs,
+    claimFile,
+    becomePartner
 };
