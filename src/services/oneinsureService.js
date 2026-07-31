@@ -10,7 +10,7 @@ async function GetLocations(Type) {
         let result = await poolmotor.request()
             .input('Type', sql.Int, Type)
             .execute('App_GetLocationsv1');
-        return result.recordsets;
+        return result.recordset;
 
     } catch (err) {
         console.error("SQL Error:", err);
@@ -23,7 +23,7 @@ async function WaitListEmail(mail) {
         let result = await poolmotor.request()
             .input('mail', sql.VarChar, mail)
             .execute('SP_InsertWaitListSahay');
-        return result.recordsets;
+        return result.recordset[0];
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -38,7 +38,7 @@ async function CustomerDetails(calldto) {
             .input('PageUrl', sql.VarChar, calldto.PageUrl)
             .input('PageData', sql.VarChar, calldto.PageData)
             .execute('App_SaveAndUpdateCustomerDetails');
-        return result.recordsets;
+        return result.recordset[0];
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -47,6 +47,7 @@ async function CustomerDetails(calldto) {
 
 async function SaveJobAppicationDetails(calldto) {
     try {
+
         let result = await poolmotor.request()
             .input('Id', sql.Int, calldto.Id)
             .input('Name', sql.VarChar, calldto.Name)
@@ -60,13 +61,22 @@ async function SaveJobAppicationDetails(calldto) {
             .input('CurrentDesignation', sql.VarChar, calldto.CurrentDesignation)
             .input('CurrentEmployer', sql.VarChar, calldto.CurrentEmployer)
             .input('DocumentUrl', sql.VarChar, calldto.DocumentUrl)
-            .input('Document', sql.Image, calldto.Document)
+            .input(
+                'Document',
+                sql.Image,
+                calldto.Document
+                    ? Buffer.from(
+                        calldto.Document.replace(/^0x/i, ''),
+                        'hex'
+                    )
+                    : null
+            )
             .input('CreatedDate', sql.DateTime, calldto.CreatedDate)
             .input('ModifiedDate', sql.DateTime, calldto.ModifiedDate)
             .input('CreatedBy', sql.VarChar, calldto.CreatedBy)
             .input('ModifiedBy', sql.VarChar, calldto.ModifiedBy)
             .execute('App_SaveAndUpdateJobApplication');
-        return result.recordsets;
+        return result.recordset;
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -76,7 +86,7 @@ async function CompanyDetails() {
     try {
         let result = await poolmotor.request()
             .execute('sp_CompanyOverview');
-        return result.recordsets;
+        return result.recordset;
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -87,7 +97,7 @@ async function LeaderShipDetails() {
     try {
         let result = await poolmotor.request()
             .execute('sp_Leadership');
-        return result.recordsets;
+        return result.recordset;
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -97,7 +107,7 @@ async function insurerImgs() {
     try {
         let result = await poolmotor.request()
             .execute('sp_InsurerImgs');
-        return result.recordsets;
+        return result.recordset;
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -118,7 +128,7 @@ async function claimFile(calldto) {
             .input('ClaimType', sql.VarChar, calldto.ClaimType)
             .input('Description', sql.VarChar, calldto.Description)
             .execute('sp_ClaimFile');
-        return result.recordsets;
+        return result.recordset[0];
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
@@ -138,7 +148,7 @@ async function becomePartner(calldto) {
             .input('SellInsuranceType', sql.VarChar, calldto.SellInsuranceType)
             .input('Portfolio', sql.Decimal, calldto.Portfolio)
             .execute('sp_InsertBecomePartner');
-        return result.recordsets;
+        return result.recordset[0];
 
     } catch (err) {
         console.error("SQL Error:", err);
