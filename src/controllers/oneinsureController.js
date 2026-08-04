@@ -89,8 +89,15 @@ const becomePartner = async (req, res) => {
     }
 }
 
+const InvestmentPlanDetails = async (req, res) => {
+    try {
+        const data = await server.InvestmentPlanDetails();
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
 
 
 
-
-module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails, LeaderShipDetails, insurerImgs, claimFile ,becomePartner};
+module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner ,InvestmentPlanDetails};

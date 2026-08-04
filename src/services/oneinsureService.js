@@ -155,7 +155,16 @@ async function becomePartner(calldto) {
         throw err;
     }
 }
-
+async function InvestmentPlanDetails() {
+    try {
+        let result = await poolmotor.request()
+            .execute('sp_GetInvestmentPlans');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+}
 
 module.exports = {
     GetLocations,
@@ -166,5 +175,6 @@ module.exports = {
     LeaderShipDetails,
     insurerImgs,
     claimFile,
-    becomePartner
+    becomePartner,
+    InvestmentPlanDetails
 };

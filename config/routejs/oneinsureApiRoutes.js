@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-const {GetLocations, WaitListEmail,CustomerDetails,
-    SaveJobAppicationDetails,CompanyDetails,LeaderShipDetails,insurerImgs,claimFile,becomePartner} = require("../../src/controllers/oneinsureController.js");
+const {GetLocations, WaitListEmail,CustomerDetails,SaveJobAppicationDetails,CompanyDetails,
+    LeaderShipDetails,insurerImgs,claimFile,becomePartner,InvestmentPlanDetails} = require("../../src/controllers/oneinsureController.js");
 
 router.post('/getLocations', GetLocations, (req, res) => {
 
@@ -34,6 +34,14 @@ router.post('/claimFile', claimFile, (req, res) => {
 
 });
 router.post('/becomePartner', becomePartner, (req, res) => {
+
+});
+
+router.post('/becomePartner', becomePartner, (req, res) => {
+
+});
+
+router.post('/investmentPlanDetails', InvestmentPlanDetails, (req, res) => {
 
 });
 
