@@ -1,9 +1,10 @@
+require('dotenv').config();
 const express = require('express');
 const app = express();
 const http = require('http');
 const { Server } = require("socket.io"); // Import Server from socket.io
 const server = http.createServer(app);
-require('dotenv').config();
+
 
 
 var bodyParser = require('body-parser');
