@@ -1,7 +1,8 @@
 var config = require('../../config/database');
 const sql = require('mssql');
 const puppeteer = require('puppeteer');
-
+const fs = require("fs");
+const path = require("path");
 const poolmotor = new sql.ConnectionPool(config.config_Oneinsure);
 const poolmotorConnect = poolmotor.connect();
 
@@ -45,22 +46,117 @@ async function CustomerDetails(calldto) {
     }
 }
 
+// async function SaveJobAppicationDetails(calldto) {
+//     try {
+
+//         let result = await poolmotor.request()
+//             .input('Id', sql.Int, calldto.Id)
+//             .input('Name', sql.VarChar, calldto.Name)
+//             .input('MobileNo', sql.VarChar, calldto.MobileNo)
+//             .input('EmailId', sql.VarChar, calldto.EmailId)
+//             .input('Qualification', sql.VarChar, calldto.Qualification)
+//             .input('TotalExperience', sql.VarChar, calldto.TotalExperience)
+//             .input('NoticePeriod', sql.VarChar, calldto.NoticePeriod)
+//             .input('CurrentCTC', sql.VarChar, calldto.CurrentCTC)
+//             .input('ExpectedCTC', sql.VarChar, calldto.ExpectedCTC)
+//             .input('CurrentDesignation', sql.VarChar, calldto.CurrentDesignation)
+//             .input('CurrentEmployer', sql.VarChar, calldto.CurrentEmployer)
+//             .input('DocumentUrl', sql.VarChar, calldto.DocumentUrl)
+//             .input(
+//                 'Document',
+//                 sql.Image,
+//                 calldto.Document
+//                     ? Buffer.from(
+//                         calldto.Document.replace(/^0x/i, ''),
+//                         'hex'
+//                     )
+//                     : null
+//             )
+//             .input('CreatedDate', sql.DateTime, calldto.CreatedDate)
+//             .input('ModifiedDate', sql.DateTime, calldto.ModifiedDate)
+//             .input('CreatedBy', sql.VarChar, calldto.CreatedBy)
+//             .input('ModifiedBy', sql.VarChar, calldto.ModifiedBy)
+//             .execute('App_SaveAndUpdateJobApplication');
+//         return result.recordset;
+//     } catch (err) {
+//         console.error("SQL Error:", err);
+//         throw err;
+//     }
+// }
+
+
+
+
 async function SaveJobAppicationDetails(calldto) {
     try {
 
+        let documentPath = calldto.DocumentUrl;
+
+        // Save document in Node.js local folder
+        if (calldto.Document) {
+
+            let fileBuffer = Buffer.from(
+                calldto.Document.replace(/^0x/i, ''),
+                'hex'
+            );
+
+            let uploadFolder = path.join(
+                __dirname,
+                "../../uploads"
+            );
+
+            if (!fs.existsSync(uploadFolder)) {
+                fs.mkdirSync(uploadFolder, {
+                    recursive: true
+                });
+            } 
+
+            let fileName = Date.now() + "_" + calldto.DocumentUrl; 
+
+            documentPath = path.join(
+                "uploads",
+                fileName
+            ).replace(/\\/g, "/");
+
+            fs.writeFileSync(
+                path.join(uploadFolder, fileName),
+                fileBuffer
+            );
+
+            console.log("File saved:", documentPath);
+
+        }
+
         let result = await poolmotor.request()
+
             .input('Id', sql.Int, calldto.Id)
+
             .input('Name', sql.VarChar, calldto.Name)
+
             .input('MobileNo', sql.VarChar, calldto.MobileNo)
+
             .input('EmailId', sql.VarChar, calldto.EmailId)
+
             .input('Qualification', sql.VarChar, calldto.Qualification)
+
             .input('TotalExperience', sql.VarChar, calldto.TotalExperience)
+
             .input('NoticePeriod', sql.VarChar, calldto.NoticePeriod)
+
             .input('CurrentCTC', sql.VarChar, calldto.CurrentCTC)
+
             .input('ExpectedCTC', sql.VarChar, calldto.ExpectedCTC)
+
             .input('CurrentDesignation', sql.VarChar, calldto.CurrentDesignation)
+
             .input('CurrentEmployer', sql.VarChar, calldto.CurrentEmployer)
-            .input('DocumentUrl', sql.VarChar, calldto.DocumentUrl)
+
+
+            // Save file path
+            .input('DocumentUrl', sql.VarChar, documentPath)
+
+
+            // Save binary also if required
             .input(
                 'Document',
                 sql.Image,
@@ -71,15 +167,28 @@ async function SaveJobAppicationDetails(calldto) {
                     )
                     : null
             )
+
+
             .input('CreatedDate', sql.DateTime, calldto.CreatedDate)
+
             .input('ModifiedDate', sql.DateTime, calldto.ModifiedDate)
+
             .input('CreatedBy', sql.VarChar, calldto.CreatedBy)
+
             .input('ModifiedBy', sql.VarChar, calldto.ModifiedBy)
+
             .execute('App_SaveAndUpdateJobApplication');
+
+
         return result.recordset;
+
+
     } catch (err) {
+
         console.error("SQL Error:", err);
+
         throw err;
+
     }
 }
 async function CompanyDetails() {
