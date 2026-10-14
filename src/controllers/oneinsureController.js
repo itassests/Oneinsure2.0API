@@ -226,8 +226,17 @@ const registerUser = async (req, res) => {
     }
 }
 
+const customerClaimsList = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.getCustomerClaimsList(calldto);
+      return res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
 
 
 module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, 
     CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner ,InvestmentPlanDetails, 
-    getOtp,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,getPolicyDetails,registerUser};
+    getOtp,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,getPolicyDetails,registerUser,customerClaimsList};

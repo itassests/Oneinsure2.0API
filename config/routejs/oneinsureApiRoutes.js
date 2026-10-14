@@ -4,7 +4,7 @@ const router = express.Router();
 const { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails,
     LeaderShipDetails, insurerImgs, claimFile, becomePartner,
      InvestmentPlanDetails, getOtp ,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,
-     getPolicyDetails, registerUser} = require("../../src/controllers/oneinsureController.js");
+     getPolicyDetails, registerUser,customerClaimsList} = require("../../src/controllers/oneinsureController.js");
 
 router.post('/getLocations', GetLocations, (req, res) => {
 
@@ -65,6 +65,9 @@ router.post('/getPolicyDetails', getPolicyDetails, (req, res) => {
 
 });
 router.post('/registerUser', registerUser, (req, res) => {
+
+});
+router.post('/customerClaimsList', customerClaimsList, (req, res) => {
 
 });
 router.post('/test', (req, res) => {

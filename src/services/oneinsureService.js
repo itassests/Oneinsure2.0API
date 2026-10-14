@@ -525,6 +525,18 @@ async function registeruser(calldto) {
     }
 
 }
+async function getCustomerClaimsList(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('CustomerID', sql.Int, calldto.CustomerID)
+            .execute('APP_GetCustomerClaimList');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+
+}
 
 module.exports = {
     GetLocations,
@@ -547,5 +559,6 @@ module.exports = {
     getUserInfoByMobile,
     getRegisteredPolicies,
     getRegisteredPolicyDetails,
-    registeruser
+    registeruser,
+    getCustomerClaimsList
 };
