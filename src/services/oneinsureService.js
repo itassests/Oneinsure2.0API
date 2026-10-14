@@ -537,7 +537,42 @@ async function getCustomerClaimsList(calldto) {
     }
 
 }
+async function getHealthClaims(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('issueId', sql.Int, calldto.issueId)
+            .execute('App_Sukoon_GetHealthClaim');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
 
+}
+async function getMotorClaims(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('issueId', sql.Int, calldto.issueId)
+            .execute('App_Sukoon_GetMotorClaim');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+
+}
+async function getLifeClaims(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .input('ID', sql.Int, calldto.ID)
+            .execute('APP_GetlifeclaimDetails');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+
+}
 module.exports = {
     GetLocations,
     WaitListEmail,
@@ -560,5 +595,8 @@ module.exports = {
     getRegisteredPolicies,
     getRegisteredPolicyDetails,
     registeruser,
-    getCustomerClaimsList
+    getCustomerClaimsList,
+    getHealthClaims,
+    getMotorClaims,
+    getLifeClaims
 };

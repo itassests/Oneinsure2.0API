@@ -3,8 +3,8 @@ const router = express.Router();
 
 const { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails,
     LeaderShipDetails, insurerImgs, claimFile, becomePartner,
-     InvestmentPlanDetails, getOtp ,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,
-     getPolicyDetails, registerUser,customerClaimsList} = require("../../src/controllers/oneinsureController.js");
+    InvestmentPlanDetails, getOtp, GenerateOTPForMobileApp, verifyOtp, getInfo, getpolicies,
+    getPolicyDetails, registerUser, customerClaimsList, getHealthClaims, getMotorClaims, getLifeClaims } = require("../../src/controllers/oneinsureController.js");
 
 router.post('/getLocations', GetLocations, (req, res) => {
 
@@ -68,6 +68,15 @@ router.post('/registerUser', registerUser, (req, res) => {
 
 });
 router.post('/customerClaimsList', customerClaimsList, (req, res) => {
+
+});
+router.post('/healthClaims', getHealthClaims, (req, res) => {
+
+});
+router.post('/motorClaims', getMotorClaims, (req, res) => {
+
+});
+router.post('/lifeClaims', getLifeClaims, (req, res) => {
 
 });
 router.post('/test', (req, res) => {

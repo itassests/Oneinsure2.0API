@@ -111,14 +111,14 @@ const getOtp = async (req, res) => {
     }
 }
 
-const verifyOtp = async (req, res) => { 
+const verifyOtp = async (req, res) => {
 
     try {
-        const calldto = req.body; 
+        const calldto = req.body;
 
-        const data = await server.verifyOtp(calldto); 
+        const data = await server.verifyOtp(calldto);
 
-       res.json({
+        res.json({
             response: data ? Object.values(data)[0] : 0
         });
     } catch (err) {
@@ -130,10 +130,10 @@ const verifyOtp = async (req, res) => {
     }
 };
 
-async function GenerateOTPForMobileApp(req, res) { 
+async function GenerateOTPForMobileApp(req, res) {
 
     try {
-        const otpdetails = req.body; 
+        const otpdetails = req.body;
 
         if (!otpdetails.MobileNo) {
             return res.status(400).json({
@@ -141,11 +141,11 @@ async function GenerateOTPForMobileApp(req, res) {
                 message: 'Mobile number is required'
             });
         }
- 
-        const result = await otpService.GenerateOTPForMobileApp(otpdetails); 
 
-     return res.json(result);
-    } catch (error) { 
+        const result = await otpService.GenerateOTPForMobileApp(otpdetails);
+
+        return res.json(result);
+    } catch (error) {
 
         return res.status(500).json({
             success: false,
@@ -176,9 +176,9 @@ const getInfo = async (req, res) => {
     }
 };
 const getpolicies = async (req, res) => {
-    try { 
+    try {
 
-        const userid = req.body?.userid; 
+        const userid = req.body?.userid;
 
         if (userid === undefined || userid === null || userid === '') {
             return res.status(400).json({
@@ -195,7 +195,7 @@ const getpolicies = async (req, res) => {
     }
 };
 const getPolicyDetails = async (req, res) => {
-    try { 
+    try {
 
         const calldto = req.body;
 
@@ -230,13 +230,41 @@ const customerClaimsList = async (req, res) => {
     try {
         const calldto = req.body;
         const data = await server.getCustomerClaimsList(calldto);
-      return res.json(data);
+        return res.json(data);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 }
-
-
-module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, 
-    CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner ,InvestmentPlanDetails, 
-    getOtp,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,getPolicyDetails,registerUser,customerClaimsList};
+const getHealthClaims = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.getHealthClaims(calldto);
+        return res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+const getMotorClaims = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.getMotorClaims(calldto);
+        return res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+const getLifeClaims = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.getLifeClaims(calldto);
+        return res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+module.exports = {
+    GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails,
+    CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner, InvestmentPlanDetails,
+    getOtp, GenerateOTPForMobileApp, verifyOtp, getInfo, getpolicies,
+     getPolicyDetails, registerUser, customerClaimsList, getHealthClaims,getMotorClaims, getLifeClaims
+};
