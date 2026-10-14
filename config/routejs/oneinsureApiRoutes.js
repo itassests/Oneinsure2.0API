@@ -1,8 +1,10 @@
 const express = require('express');
 const router = express.Router();
 
-const {GetLocations, WaitListEmail,CustomerDetails,SaveJobAppicationDetails,CompanyDetails,
-    LeaderShipDetails,insurerImgs,claimFile,becomePartner,InvestmentPlanDetails} = require("../../src/controllers/oneinsureController.js");
+const { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails,
+    LeaderShipDetails, insurerImgs, claimFile, becomePartner,
+     InvestmentPlanDetails, getOtp ,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,
+     getPolicyDetails, registerUser} = require("../../src/controllers/oneinsureController.js");
 
 router.post('/getLocations', GetLocations, (req, res) => {
 
@@ -37,14 +39,34 @@ router.post('/becomePartner', becomePartner, (req, res) => {
 
 });
 
-router.post('/becomePartner', becomePartner, (req, res) => {
-
-});
-
 router.post('/investmentPlanDetails', InvestmentPlanDetails, (req, res) => {
 
 });
 
+router.post('/getOtp', getOtp, (req, res) => {
+
+});
+router.post('/verifyOtp', verifyOtp, (req, res) => {
+
+});
+router.post('/generate-otp', GenerateOTPForMobileApp);
+
+router.post('/verifyOtp', verifyOtp, (req, res) => {
+
+});
+router.post('/getInfo', getInfo, (req, res) => {
+
+});
+router.post('/getpolicies', getpolicies, (req, res) => {
+
+});
+
+router.post('/getPolicyDetails', getPolicyDetails, (req, res) => {
+
+});
+router.post('/registerUser', registerUser, (req, res) => {
+
+});
 router.post('/test', (req, res) => {
     res.send('oneinsure route working');
 });

@@ -3,6 +3,9 @@ const socket = require('../../index.js');
 const fs = require('fs');
 const sql = require('mssql');
 const puppeteer = require('puppeteer');
+const otpService = require('../services/oneinsureService.js');
+console.log('OTP service loaded:', typeof otpService);
+console.log('OTP function:', typeof otpService.GenerateOTPForMobileApp);
 const GetLocations = async (req, res) => {
     try {
         const { Type } = req.body;
@@ -98,6 +101,133 @@ const InvestmentPlanDetails = async (req, res) => {
     }
 }
 
+const getOtp = async (req, res) => {
+    try {
+        const { mobileno } = req.body;
+        const data = await server.getOtp(mobileno);
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+
+const verifyOtp = async (req, res) => { 
+
+    try {
+        const calldto = req.body; 
+
+        const data = await server.verifyOtp(calldto); 
+
+       res.json({
+            response: data ? Object.values(data)[0] : 0
+        });
+    } catch (err) {
+        console.error('[verifyOtp CONTROLLER ERROR]', err);
+
+        res.status(500).json({
+            error: err.message
+        });
+    }
+};
+
+async function GenerateOTPForMobileApp(req, res) { 
+
+    try {
+        const otpdetails = req.body; 
+
+        if (!otpdetails.MobileNo) {
+            return res.status(400).json({
+                success: false,
+                message: 'Mobile number is required'
+            });
+        }
+ 
+        const result = await otpService.GenerateOTPForMobileApp(otpdetails); 
+
+     return res.json(result);
+    } catch (error) { 
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to generate or send OTP',
+            error: error.message
+        });
+    }
+}
+
+const getInfo = async (req, res) => {
+    try {
+        const { Mobile } = req.body;
+
+        const data = await server.getUserInfoByMobile(Mobile);
+
+        if (!data) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        return res.json(data);
+    } catch (err) {
+        console.error('[getInfo ERROR]', err);
+        return res.status(500).json({
+            error: err.message
+        });
+    }
+};
+const getpolicies = async (req, res) => {
+    try { 
+
+        const userid = req.body?.userid; 
+
+        if (userid === undefined || userid === null || userid === '') {
+            return res.status(400).json({
+                message: 'userid is required'
+            });
+        }
+
+        const data = await server.getRegisteredPolicies(Number(userid));
+
+        return res.json(data);
+    } catch (err) {
+        console.error('[getpolicies ERROR]', err);
+        return res.status(500).json({ error: err.message });
+    }
+};
+const getPolicyDetails = async (req, res) => {
+    try { 
+
+        const calldto = req.body;
+
+        if (!calldto.UserID || !calldto.PolicyID) {
+            return res.status(400).json({
+                message: 'UserID and PolicyID are required'
+            });
+        }
+
+        const data = await server.getRegisteredPolicyDetails(calldto);
+
+        return res.json(data);
+    } catch (err) {
+        console.error('[getPolicyDetails ERROR]', err);
+        return res.status(500).json({ error: err.message });
+    }
+};
+
+const registerUser = async (req, res) => {
+    try {
+        const calldto = req.body;
+        const data = await server.registeruser(calldto);
+        res.json({
+            response: data ? Object.values(data)[0] : 0
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
 
 
-module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner ,InvestmentPlanDetails};
+
+module.exports = { GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails, 
+    CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner ,InvestmentPlanDetails, 
+    getOtp,GenerateOTPForMobileApp,verifyOtp,getInfo,getpolicies,getPolicyDetails,registerUser};
