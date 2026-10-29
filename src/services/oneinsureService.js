@@ -573,6 +573,19 @@ async function getLifeClaims(calldto) {
     }
 
 }
+
+async function getBranchAddress(calldto) {
+    try {
+        let result = await poolmotor.request()
+            .execute('sp_GetBranchAddress');
+        return result.recordset;
+    } catch (err) {
+        console.error("SQL Error:", err);
+        throw err;
+    }
+
+}
+
 module.exports = {
     GetLocations,
     WaitListEmail,
@@ -598,5 +611,6 @@ module.exports = {
     getCustomerClaimsList,
     getHealthClaims,
     getMotorClaims,
-    getLifeClaims
+    getLifeClaims,
+    getBranchAddress
 };

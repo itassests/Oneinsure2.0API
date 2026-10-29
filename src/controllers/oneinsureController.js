@@ -262,9 +262,19 @@ const getLifeClaims = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 }
+const getBranchAddress = async (req, res) => {
+    try {
+       
+        const data = await server.getBranchAddress();
+        return res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+        return res.status(500).json({ error: err.message });
+    }
+};
 module.exports = {
     GetLocations, WaitListEmail, CustomerDetails, SaveJobAppicationDetails,
     CompanyDetails, LeaderShipDetails, insurerImgs, claimFile, becomePartner, InvestmentPlanDetails,
     getOtp, GenerateOTPForMobileApp, verifyOtp, getInfo, getpolicies,
-     getPolicyDetails, registerUser, customerClaimsList, getHealthClaims,getMotorClaims, getLifeClaims
+     getPolicyDetails, registerUser, customerClaimsList, getHealthClaims,getMotorClaims, getLifeClaims,getBranchAddress
 };
