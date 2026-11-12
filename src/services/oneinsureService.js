@@ -488,16 +488,40 @@ async function getRegisteredPolicies(userId) {
 
 async function getRegisteredPolicyDetails(calldto) {
     try {
-        let result = await poolmotor.request()
+        const result = await poolmotor.request()
             .input('UserID', sql.Int, calldto.UserID)
             .input('PolicyID', sql.Int, calldto.PolicyID)
             .execute('APP_GetRegisteredPolicyDetails');
-        return result.recordset;
+
+        const recordsetNames = [
+            'RigisteredPolicy',
+            'MemberDetails',
+            'PolicyPayoutDetails',
+            'PolicyRiderDetails',
+            'MotorPolicyAddons',
+            'RigisteredProductFeatures',
+            'HealthPolicyCoverages',
+            'PolicyTypeCount'
+        ];
+
+        const response = result.recordsets.reduce((acc, data, index) => {
+
+            if (Array.isArray(data) && data.length > 0) {
+                const key = recordsetNames[index] || `Recordset${index + 1}`;
+
+                acc[key] = data;
+            }
+
+            return acc;
+
+        }, {});
+
+        return response;
+
     } catch (err) {
         console.error("SQL Error:", err);
         throw err;
     }
-
 }
 
 async function registeruser(calldto) {
