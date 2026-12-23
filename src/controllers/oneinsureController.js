@@ -1,6 +1,7 @@
 const server = require('../services/oneinsureService.js');
 const socket = require('../../index.js');
 const fs = require('fs');
+const crypto = require('crypto');
 const sql = require('mssql');
 const puppeteer = require('puppeteer');
 const otpService = require('../services/oneinsureService.js');
@@ -117,10 +118,20 @@ const verifyOtp = async (req, res) => {
         const calldto = req.body;
 
         const data = await server.verifyOtp(calldto);
+        const response = data ? Object.values(data)[0] : 0;
 
-        res.json({
-            response: data ? Object.values(data)[0] : 0
-        });
+        // OneEngage identity hash: HMAC-SHA256(userId) with the server-only secret.
+        // userId must match the id the frontend passes to OneEngage.identify (the mobile number).
+        let userHash = '';
+        const identitySecret = process.env.ONEENGAGE_IDENTITY_SECRET;
+        if (Number(response) === 1 && identitySecret && calldto.mobileno) {
+            userHash = crypto
+                .createHmac('sha256', identitySecret)
+                .update(String(calldto.mobileno))
+                .digest('hex');
+        }
+
+        res.json({ response, userHash });
     } catch (err) {
         console.error('[verifyOtp CONTROLLER ERROR]', err);
 
